@@ -12,6 +12,12 @@ import type {
 
 const PER_M = 1_000_000;
 
+const QUALITY_WORDS: Record<WorkloadLine["quality"], string> = {
+  frontier: "frontier",
+  good_enough: "good enough",
+  cheapest: "cheapest that works",
+};
+
 /** Meterline committed-capacity discount: flat 20% off list price (assumption from the brief). */
 export const COMMITTED_DISCOUNT = 0.2;
 
@@ -115,7 +121,10 @@ export function analyseLine(line: WorkloadLine): LineResult {
     lever: "caching",
     costAfter: afterCaching,
     savings: cost - afterCaching,
-    note: "Cache the repeated prompt prefix.",
+    note:
+      cost - afterCaching > 0
+        ? "Cache the repeated prompt prefix."
+        : "No saving: no repeated prefix, or this model has no cache price.",
   });
   cost = afterCaching;
 
@@ -130,7 +139,10 @@ export function analyseLine(line: WorkloadLine): LineResult {
     lever: "batch",
     costAfter: afterBatch,
     savings: cost - afterBatch,
-    note: "Run requests that can wait 24h through the batch API.",
+    note:
+      cost - afterBatch > 0
+        ? "Run requests that can wait 24h through the batch API."
+        : "No saving: nothing can wait 24h, or this model has no batch API.",
   });
   cost = afterBatch;
 
@@ -150,10 +162,11 @@ export function analyseLine(line: WorkloadLine): LineResult {
     tier: tierFor(e.model, line.taskType),
   }));
 
+  const bar = QUALITY_WORDS[line.quality];
   const reason =
     recommended.id === current.id
-      ? `${current.name} is already the cheapest model that meets your "${line.quality}" bar for ${line.taskType}.`
-      : `${recommended.name} meets your "${line.quality}" bar for ${line.taskType} at a lower list price than ${current.name}.`;
+      ? `${current.name} is already the cheapest model that meets your "${bar}" bar for ${line.taskType}.`
+      : `${recommended.name} meets your "${bar}" bar for ${line.taskType} at a lower list price than ${current.name}.`;
 
   return {
     line,

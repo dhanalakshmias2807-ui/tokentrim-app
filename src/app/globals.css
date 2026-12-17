@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --chart-bar: #257de0;
 }
 
 @theme inline {
@@ -16,11 +17,17 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --chart-bar: #338ced;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Lever chart: one series, one hue (validated light/dark steps from the reference palette). */
+.lever-bar {
+  background: var(--chart-bar);
 }
