@@ -54,3 +54,26 @@
 - Lever notes said "Cache the repeated prompt prefix" even when the saving was $0 (some models have no cache price). Changed the notes to explain why there is no saving.
 
 **Tomorrow:** Plain-English intake with an LLM (server route, schema validation, fallback to this form), `PROMPTS.md`, and a database for leads.
+
+## Day 4 — 2026-12-18
+
+**Hours worked:** 3
+
+**Shipped today:**
+- Plain-English intake: a text box above the form ("Our support bot uses GPT-6.3 Astra, about 1,500 chats a day…"). A server route (`/api/intake`) sends it to an LLM and the answer fills the form for the user to check, with a list of "things we had to guess" and an Undo button.
+- The LLM's JSON is checked strictly (known model ids only, real numbers, shares 0–1). Anything wrong, a missing API key, a timeout or a provider error falls back to the manual form with a clear message.
+- Works with any OpenAI-compatible API through `LLM_BASE_URL` / `LLM_MODEL`; default is gpt-oss-20b on Groq, one of the cheapest models in my own price table. The key stays on the server.
+- `PROMPTS.md`: the prompt, why each rule is there, and how the output is checked.
+- Leads: "Get this report by email" form on the results page (email, company, role, consent, hidden honeypot for bots). The server re-checks the workload and recomputes the savings itself instead of trusting numbers from the browser. Saved in Postgres (Neon) when `DATABASE_URL` is set, in memory during local development.
+- `.env.example` listing every setting.
+- 17 new tests (35 in total), including the intake route's fallbacks with a fake LLM.
+
+**Learned:**
+- An LLM answer should be treated like user input: validate everything, and let it only fill the form, never decide the numbers.
+- A hidden "honeypot" field is a simple way to catch spam bots without a CAPTCHA.
+
+**Stuck on:**
+- Vitest didn't understand the `@/` import shortcut that Next.js uses, so tests couldn't import the API route. Fixed with a small `vitest.config.mts`.
+- I don't have an LLM API key or a database yet, so the live LLM and Postgres paths are only tested with mocks so far.
+
+**Tomorrow:** Email the report, shareable report link with a preview image, rate limits and a daily LLM spend cap, deploy on Vercel.
