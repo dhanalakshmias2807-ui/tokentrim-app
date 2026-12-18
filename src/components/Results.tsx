@@ -7,6 +7,7 @@ import { engineeringSavings, isAlreadyEfficient, LEVER_LABELS, savingsPercent } 
 import type { LineResult } from "@/lib/types";
 import { formatUSD, isValidLine, QUALITY_LABELS, TASK_LABELS } from "@/lib/workload";
 import { useWorkload } from "@/lib/workload-store";
+import LeadForm from "./LeadForm";
 import LeverChart from "./LeverChart";
 
 const TIER_NAMES = { 1: "Tier 1 · frontier", 2: "Tier 2 · mid", 3: "Tier 3 · small" } as const;
@@ -184,6 +185,14 @@ export default function Results() {
         {report.lines.map((r, i) => (
           <LineCard key={r.line.id} r={r} index={i} />
         ))}
+      </section>
+
+      <section className="relative rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
+        <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Get this report by email</h2>
+        <p className="mb-4 mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+          We&apos;ll send you a copy, and Meterline can help you apply these savings.
+        </p>
+        <LeadForm workload={valid} />
       </section>
 
       <footer className="text-xs text-zinc-500 dark:text-zinc-400">
