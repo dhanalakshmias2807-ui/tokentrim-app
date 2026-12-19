@@ -5,6 +5,8 @@ You describe your workload (which model, how many requests, how long the prompts
 cheaper models would meet your quality needs, which pricing levers you're missing (caching, batch, routing),
 and your total monthly and annual savings. Built as a take-home assignment for the fictional company Meterline.
 
+**Live app:** https://tokentrim-app.vercel.app
+
 > 🚧 Work in progress (6-day build, 15–21 Dec 2026). See [BUILD_LOG.md](BUILD_LOG.md).
 
 ## Quick start
@@ -17,7 +19,8 @@ npm run typecheck
 npm run lint
 ```
 
-Environment variables: none yet (LLM key, database and email keys will be added later in the week).
+Environment variables: all optional for local development; see [.env.example](.env.example).
+The live app uses a Neon Postgres database (`DATABASE_URL`, set by Vercel's Neon integration).
 
 ## Project files
 
