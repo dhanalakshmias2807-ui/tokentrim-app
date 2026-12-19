@@ -12,7 +12,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/** Absolute base for share links and preview images (Vercel sets VERCEL_PROJECT_PRODUCTION_URL). */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "TokenTrim · LLM cost optimizer",
   description: "See how much a cheaper model, routing, caching and batching would save on your LLM bill.",
 };

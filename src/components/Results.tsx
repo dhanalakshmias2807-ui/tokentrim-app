@@ -4,11 +4,12 @@ import Link from "next/link";
 import { analyseWorkload } from "@/lib/engine";
 import { getModel, PRICES_CHECKED_ON } from "@/lib/pricing";
 import { engineeringSavings, isAlreadyEfficient, LEVER_LABELS, savingsPercent } from "@/lib/report";
-import type { LineResult } from "@/lib/types";
+import type { LineResult, WorkloadLine } from "@/lib/types";
 import { formatUSD, isValidLine, QUALITY_LABELS, TASK_LABELS } from "@/lib/workload";
 import { useWorkload } from "@/lib/workload-store";
 import LeadForm from "./LeadForm";
 import LeverChart from "./LeverChart";
+import ShareLink from "./ShareLink";
 
 const TIER_NAMES = { 1: "Tier 1 · frontier", 2: "Tier 2 · mid", 3: "Tier 3 · small" } as const;
 
@@ -112,49 +113,33 @@ function LineCard({ r, index }: { r: LineResult; index: number }) {
   );
 }
 
-export default function Results() {
-  const lines = useWorkload();
-
-  if (lines === null) {
-    return <p className="text-sm text-zinc-500">Loading your results…</p>;
-  }
-
-  const valid = lines.filter(isValidLine);
-  if (valid.length === 0) {
-    return (
-      <div className="rounded-xl border border-zinc-200 p-6 dark:border-zinc-800">
-        <p className="text-zinc-800 dark:text-zinc-200">
-          There is no complete workload to analyse yet.
-        </p>
-        <Link href="/" className="mt-3 inline-block font-medium text-emerald-700 hover:underline dark:text-emerald-400">
-          ← Describe your workload
-        </Link>
-      </div>
-    );
-  }
-
-  const report = analyseWorkload(valid);
+/**
+ * The full report for a workload. Has no browser-only hooks, so it is also rendered on
+ * the server for shared links (/r/<code>). `children` are extra sections (share, email).
+ */
+export function ReportView({
+  lines,
+  editable,
+  children,
+}: {
+  lines: WorkloadLine[];
+  editable: boolean;
+  children?: React.ReactNode;
+}) {
+  const report = analyseWorkload(lines);
   const efficient = isAlreadyEfficient(report);
-  const skipped = lines.length - valid.length;
 
   return (
     <div className="flex flex-col gap-8">
-      {skipped > 0 && (
-        <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
-          {skipped} incomplete use case{skipped > 1 ? "s were" : " was"} left out.{" "}
-          <Link href="/" className="underline">Fix it</Link>
-        </p>
-      )}
-
       {efficient ? (
         <section className="rounded-xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950">
           <h2 className="text-lg font-semibold text-emerald-900 dark:text-emerald-100">
-            ✓ Good news: you&apos;re already spending efficiently
+            ✓ Good news: this setup is already spending efficiently
           </h2>
           <p className="mt-2 text-sm text-emerald-900 dark:text-emerald-200">
             Model choice, routing, caching and batching would only save{" "}
             {formatUSD(engineeringSavings(report))}/month (
-            {Math.round((engineeringSavings(report) / report.currentMonthly) * 100)}% of your bill).
+            {Math.round((engineeringSavings(report) / report.currentMonthly) * 100)}% of the bill).
             We won&apos;t pretend otherwise. The main saving left is Meterline&apos;s committed-capacity
             discount, shown below.
           </p>
@@ -164,7 +149,7 @@ export default function Results() {
       <section aria-labelledby="headline">
         <h2 id="headline" className="sr-only">Summary</h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Stat label="You pay today" value={`${formatUSD(report.currentMonthly)}`} sub="per month, list price" />
+          <Stat label="Paid today" value={`${formatUSD(report.currentMonthly)}`} sub="per month, list price" />
           <Stat label="With TokenTrim" value={`${formatUSD(report.optimisedMonthly)}`} sub="per month" />
           <Stat
             label="Monthly saving"
@@ -187,20 +172,70 @@ export default function Results() {
         ))}
       </section>
 
-      <section className="relative rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
-        <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Get this report by email</h2>
-        <p className="mb-4 mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-          We&apos;ll send you a copy, and Meterline can help you apply these savings.
-        </p>
-        <LeadForm workload={valid} />
-      </section>
+      {children}
 
       <footer className="text-xs text-zinc-500 dark:text-zinc-400">
         Prices are official list prices checked on {PRICES_CHECKED_ON}. The committed discount is an
         assumed flat 20% from Meterline. Routing assumes a share of requests are easy enough for the
         provider&apos;s smallest model; test this on your own traffic before switching.{" "}
-        <Link href="/" className="underline">Edit workload</Link>
+        {editable ? (
+          <Link href="/" className="underline">Edit workload</Link>
+        ) : (
+          <Link href="/" className="underline">Check your own LLM bill</Link>
+        )}
       </footer>
+    </div>
+  );
+}
+
+export default function Results() {
+  const lines = useWorkload();
+
+  if (lines === null) {
+    return <p className="text-sm text-zinc-500">Loading your results…</p>;
+  }
+
+  const valid = lines.filter(isValidLine);
+  if (valid.length === 0) {
+    return (
+      <div className="rounded-xl border border-zinc-200 p-6 dark:border-zinc-800">
+        <p className="text-zinc-800 dark:text-zinc-200">
+          There is no complete workload to analyse yet.
+        </p>
+        <Link href="/" className="mt-3 inline-block font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+          ← Describe your workload
+        </Link>
+      </div>
+    );
+  }
+
+  const skipped = lines.length - valid.length;
+
+  return (
+    <div className="flex flex-col gap-8">
+      {skipped > 0 && (
+        <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-200">
+          {skipped} incomplete use case{skipped > 1 ? "s were" : " was"} left out.{" "}
+          <Link href="/" className="underline">Fix it</Link>
+        </p>
+      )}
+      <ReportView lines={valid} editable>
+        <section className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
+          <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Share this report</h2>
+          <p className="mb-3 mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            Anyone with the link sees these numbers (no email or name is included).
+          </p>
+          <ShareLink workload={valid} />
+        </section>
+
+        <section className="relative rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-950">
+          <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">Get this report by email</h2>
+          <p className="mb-4 mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+            We&apos;ll send you a copy, and Meterline can help you apply these savings.
+          </p>
+          <LeadForm workload={valid} />
+        </section>
+      </ReportView>
     </div>
   );
 }

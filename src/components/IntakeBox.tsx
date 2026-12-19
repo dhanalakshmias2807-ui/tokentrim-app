@@ -18,6 +18,7 @@ const ERRORS: Record<string, string> = {
   llm_unavailable: `Plain-English input isn't available right now. ${FALLBACK}`,
   not_llm_usage: `That doesn't look like a description of LLM API usage. ${FALLBACK}`,
   unparseable: `We couldn't turn that into numbers we trust. ${FALLBACK}`,
+  budget_exhausted: `Plain-English input has reached its daily limit. ${FALLBACK}`,
 };
 
 export default function IntakeBox() {

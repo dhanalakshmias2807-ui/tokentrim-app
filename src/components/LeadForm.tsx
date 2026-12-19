@@ -14,11 +14,14 @@ export default function LeadForm({ workload }: { workload: WorkloadLine[] }) {
   const [website, setWebsite] = useState(""); // honeypot
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [emailed, setEmailed] = useState(false);
 
   if (state === "sent") {
     return (
       <p className="text-sm text-emerald-800 dark:text-emerald-300" role="status">
-        Thanks! We saved your report for {email}. Meterline&apos;s team will be in touch.
+        {emailed
+          ? `Thanks! Your report is on its way to ${email}. Meterline's team will be in touch.`
+          : `Thanks! We saved your details. Meterline's team will email ${email} soon.`}
       </p>
     );
   }
@@ -41,7 +44,13 @@ export default function LeadForm({ workload }: { workload: WorkloadLine[] }) {
             setState("idle");
             return;
           }
+          if (res.status === 429) {
+            setErrors({ email: ((await res.json()) as { message: string }).message });
+            setState("idle");
+            return;
+          }
           if (!res.ok) throw new Error(String(res.status));
+          setEmailed(((await res.json()) as { emailed?: boolean }).emailed === true);
           setErrors({});
           setState("sent");
         } catch {

@@ -33,19 +33,21 @@ export function newLineId(): string {
   return `l-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+/** Defaults for a new line (without an id, so it can be used on the server too). */
+const LINE_DEFAULTS: Omit<WorkloadLine, "id"> = {
+  label: "",
+  modelId: "gpt-6.2-sol",
+  requestsPerMonth: 0,
+  avgInputTokens: 0,
+  avgOutputTokens: 0,
+  taskType: "chat",
+  quality: "good_enough",
+  cacheablePrefixShare: 0,
+  batchableShare: 0,
+};
+
 export function blankLine(): WorkloadLine {
-  return {
-    id: newLineId(),
-    label: "",
-    modelId: "gpt-6.2-sol",
-    requestsPerMonth: 0,
-    avgInputTokens: 0,
-    avgOutputTokens: 0,
-    taskType: "chat",
-    quality: "good_enough",
-    cacheablePrefixShare: 0,
-    batchableShare: 0,
-  };
+  return { id: newLineId(), ...LINE_DEFAULTS };
 }
 
 /** A made-up example workload, clearly labelled as an example in the UI. */
@@ -118,9 +120,10 @@ export function sanitizeWorkload(raw: unknown): WorkloadLine[] {
   for (const item of raw.slice(0, MAX_LINES)) {
     if (typeof item !== "object" || item === null) continue;
     const r = item as Record<string, unknown>;
-    const d = blankLine();
+    const d = LINE_DEFAULTS;
     out.push({
-      id: typeof r.id === "string" && r.id ? r.id : d.id,
+      // Only make a new id when one is missing (random ids can't be used during server rendering).
+      id: typeof r.id === "string" && r.id ? r.id : newLineId(),
       label: typeof r.label === "string" ? r.label.slice(0, 60) : "",
       modelId:
         typeof r.modelId === "string" && MODELS.some((m) => m.id === r.modelId)
