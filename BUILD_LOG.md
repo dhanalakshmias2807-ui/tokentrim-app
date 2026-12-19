@@ -77,3 +77,26 @@
 - I don't have an LLM API key or a database yet, so the live LLM and Postgres paths are only tested with mocks so far.
 
 **Tomorrow:** Email the report, shareable report link with a preview image, rate limits and a daily LLM spend cap, deploy on Vercel.
+
+## Day 5 — 2026-12-19
+
+**Hours worked:** 4
+
+**Shipped today:**
+- **Live on Vercel:** https://tokentrim-app.vercel.app, with a free Neon Postgres database (Singapore region) connected through Vercel's Storage tab. Every push to `main` deploys automatically.
+- **Shareable report links** (`/r/<code>`): the workload is packed into the link itself, so no database row is needed, the link never expires and no email or name is inside it. Broken or edited links show a 404 instead of wrong numbers. Shared reports are hidden from search engines.
+- **Preview images** (Open Graph): pasting a report link into WhatsApp/LinkedIn/Slack shows "Save $X/year" with the before/after monthly cost. The home page has its own preview image too.
+- **Report email** through Resend after someone leaves their email. The lead is saved first, so a failed email never loses it. Not switched on yet: it needs a Resend key.
+- **Rate limits:** plain-English intake 5 per minute and 30 per day per visitor; email form 5 per 10 minutes.
+- **Daily LLM spend cap** (default $1/day): before each AI call the worst-case cost is reserved from today's budget using my own price table, then corrected to the real cost afterwards. When the budget is used up, the box asks people to use the form.
+- 7 new tests (42 in total). The production build (`next build`) passes.
+
+**Learned:**
+- Next.js 16 with Cache Components wants pages that read the URL to load inside `<Suspense>`, and it doesn't allow random ids (`crypto.randomUUID()`) while a page is prerendered. Both showed up as errors in the dev console, and I fixed them.
+- Deploying was mostly clicking: import the GitHub repo, then add the database from the Storage tab. The database secret goes straight into the app's settings, so I never had to copy it.
+
+**Stuck on:**
+- Finding the Storage tab: it was further down the project's left menu.
+- The rate limit is kept in each server's memory, so on Vercel it is approximate. The spend cap is kept in the database, so the cost limit is reliable.
+
+**Tomorrow:** Write `ARCHITECTURE.md`, `RETRO.md` (my own reflections), `TESTS.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`, and add benchmark sources to `MODEL_TIERS.md`.
