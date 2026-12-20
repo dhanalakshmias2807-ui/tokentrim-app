@@ -8,6 +8,7 @@ and your total monthly and annual savings. Built as a take-home assignment for t
 **Live app:** https://tokentrim-app.vercel.app
 
 Built in 6 days (15–21 Dec 2026). Day-by-day notes: [BUILD_LOG.md](BUILD_LOG.md).
+Built with the help of an AI coding assistant (Claude Code); see [RETRO.md](RETRO.md) for how.
 
 ## Documents
 
