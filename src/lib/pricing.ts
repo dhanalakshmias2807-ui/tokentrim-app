@@ -35,7 +35,8 @@ export const MODELS: ModelPrice[] = [
   { id: "deepseek-flash", provider: "deepseek", name: "DeepSeek Flash", input: 0.3, output: 1.2, cacheRead: 0.006, cacheWrite: null, batchMultiplier: null, baseTier: 3, isSmallest: true },
 
   // ---- Groq (open-weight models) ---- (no cache or batch price on the models page)
-  { id: "openai/gpt-oss-120b", provider: "groq", name: "gpt-oss-120b on Groq", input: 0.33, output: 0.71, cacheRead: null, cacheWrite: null, batchMultiplier: null, baseTier: 2, isSmallest: false },
+  // gpt-oss-120b is tier 3, not 2: its independent benchmark score is far below other tier-2 models (MODEL_TIERS.md).
+  { id: "openai/gpt-oss-120b", provider: "groq", name: "gpt-oss-120b on Groq", input: 0.33, output: 0.71, cacheRead: null, cacheWrite: null, batchMultiplier: null, baseTier: 3, isSmallest: false },
   { id: "openai/gpt-oss-20b", provider: "groq", name: "gpt-oss-20b on Groq", input: 0.17, output: 0.36, cacheRead: null, cacheWrite: null, batchMultiplier: null, baseTier: 3, isSmallest: true },
 ];
 
