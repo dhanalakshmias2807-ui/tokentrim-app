@@ -100,3 +100,22 @@
 - The rate limit is kept in each server's memory, so on Vercel it is approximate. The spend cap is kept in the database, so the cost limit is reliable.
 
 **Tomorrow:** Write `ARCHITECTURE.md`, `RETRO.md` (my own reflections), `TESTS.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`, and add benchmark sources to `MODEL_TIERS.md`.
+
+## Day 6 — 2026-12-20
+
+**Hours worked:** 3
+
+**Shipped today:**
+- `MODEL_TIERS.md`: every model's tier now has an independent benchmark source (checked today), with conflicts and missing data called out.
+- **Changed a recommendation because of the evidence:** gpt-oss-120b moved from tier 2 to tier 3 (its Artificial Analysis score is far below other tier-2 models). The example support bot is now told to switch to Mistral Large 4 instead.
+- `ARCHITECTURE.md`, `TESTS.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`.
+- `RETRO.md`, including that I built this with an AI coding assistant, and a note in the README.
+- `CUSTOMER_CONVERSATIONS.md`: an honest status. Nobody replied to my LinkedIn messages, so it lists who I contacted and what I wanted to learn, with no invented answers.
+
+**Learned:**
+- Benchmark websites don't agree with each other, so tiers should be rough bands with sources, not exact rankings.
+
+**Stuck on:**
+- Customer interviews: no replies to my LinkedIn invitations, and I ran out of free LinkedIn notes.
+
+**Tomorrow:** Final checks of the live app and every file, then submit the Credex form before 11:59 PM.
