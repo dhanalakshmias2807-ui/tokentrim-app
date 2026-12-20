@@ -7,7 +7,23 @@ and your total monthly and annual savings. Built as a take-home assignment for t
 
 **Live app:** https://tokentrim-app.vercel.app
 
-> 🚧 Work in progress (6-day build, 15–21 Dec 2026). See [BUILD_LOG.md](BUILD_LOG.md).
+Built in 6 days (15–21 Dec 2026). Day-by-day notes: [BUILD_LOG.md](BUILD_LOG.md).
+
+## Documents
+
+| File | What's in it |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How the app works: cost engine, data, API routes, trade-offs |
+| [PRICING_SOURCES.md](PRICING_SOURCES.md) | Every price, with its official source and check date |
+| [MODEL_TIERS.md](MODEL_TIERS.md) | Quality tier of every model, with benchmark links |
+| [PROMPTS.md](PROMPTS.md) | The one LLM prompt (plain-English intake) and how its output is checked |
+| [TESTS.md](TESTS.md) | The 42 automated tests and what was checked by hand |
+| [GTM.md](GTM.md) | Who it's for and how it would reach them |
+| [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) | Cost per use, cost per lead, value of a lead |
+| [LANDING_COPY.md](LANDING_COPY.md) | Landing page text |
+| [METRICS.md](METRICS.md) | North-star metric, funnel, guardrails, SQL queries |
+| [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) | Customer research |
+| [RETRO.md](RETRO.md) | My reflections on the week |
 
 ## Quick start
 
