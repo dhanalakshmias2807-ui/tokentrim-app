@@ -119,3 +119,19 @@
 - Customer interviews: no replies to my LinkedIn invitations, and I ran out of free LinkedIn notes.
 
 **Tomorrow:** Final checks of the live app and every file, then submit the Credex form before 11:59 PM.
+
+## Day 7 — 2026-12-21 (submission day)
+
+**Hours worked:** 2
+
+**Shipped today:**
+- Final checks: every required file is at the repo root, all document links work, no secrets are committed, 42 tests pass, and CI is green.
+- Checked the live app (https://tokentrim-app.vercel.app): home, results, share links, preview images, the intake fallback and the email form's error checks all work. The live site shows the updated Mistral Large 4 recommendation.
+- Found and documented one detail: a broken share link shows the "not found" page but returns HTTP 200, because the report loads in a streamed part of the page.
+
+**Learned:**
+- Checking the live site after deploying matters as much as checking on my laptop.
+
+**Stuck on:** —
+
+**Next:** Submit the Credex form today. If I get a next round, practise explaining TokenTrim in my own words.
