@@ -48,7 +48,7 @@ because it always applies and would make every workload look inefficient.
 | What | Where | Why |
 |---|---|---|
 | Workload being edited | Browser `localStorage` (`tokentrim.workload.v1`), read with `useSyncExternalStore` | Survives reloads, needs no account, and avoids hydration mismatches. Old or broken saves are cleaned by `sanitizeWorkload()` |
-| Shared report | **Inside the URL** (`/r/1.<base64url JSON>`) | No database row, links never expire, and no personal data is inside. Decoding is strict: unknown models or bad numbers give a 404 |
+| Shared report | **Inside the URL** (`/r/1.<base64url JSON>`) | No database row, links never expire, and no personal data is inside. Decoding is strict: unknown models or bad numbers show the "not found" page (with `noindex`; the HTTP status is 200 because the report part streams in after the headers are sent) |
 | Leads | Postgres table `leads` (Neon) | Email, optional company/role, the workload, and the savings **recomputed on the server** |
 | LLM spend per day | Postgres table `llm_spend` | Shared by all server instances, so the cap holds |
 | Rate-limit counters | Server memory | Simple. See the trade-offs below |
