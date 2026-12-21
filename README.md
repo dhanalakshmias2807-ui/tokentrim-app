@@ -15,6 +15,7 @@ Built with the help of an AI coding assistant (Claude Code); see [RETRO.md](RETR
 | File | What's in it |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the app works: cost engine, data, API routes, trade-offs |
+| [DEVLOG.md](DEVLOG.md) | Technical log: decisions and problems, day by day |
 | [PRICING_SOURCES.md](PRICING_SOURCES.md) | Every price, with its official source and check date |
 | [MODEL_TIERS.md](MODEL_TIERS.md) | Quality tier of every model, with benchmark links |
 | [PROMPTS.md](PROMPTS.md) | The one LLM prompt (plain-English intake) and how its output is checked |
